@@ -749,10 +749,10 @@
           "AbstractClass (ex. Application) : définit templateMethod() (ex. openDocument()) qui appelle des méthodes #hook() abstraites.",
           "ConcreteClass (ex. MyApplication) : implémente uniquement les méthodes crochets (doCreateDocument(), doRead())."
         ],
-        umlSvg: umlSvg(400, 180,
-          umlClass(95, 14, 210, 68, "AbstractClass", "&lt;&lt;abstract&gt;&gt;", ["+ templateMethod()", "# hook1() {abstract}", "# hook2() {abstract}"], true) +
-          umlClass(115, 118, 170, 50, "ConcreteClass", "", ["# hook1() / # hook2()"], false) +
-          '<line x1="200" y1="118" x2="200" y2="82" stroke="var(--uml-border)" stroke-width="1.5" marker-end="url(#arrow-inherit)"/>'
+        umlSvg: umlSvg(400, 208,
+          umlClass(95, 14, 210, 94, "AbstractClass", "&lt;&lt;abstract&gt;&gt;", ["+ templateMethod()", "# hook1() {abstract}", "# hook2() {abstract}"], true) +
+          umlClass(115, 140, 170, 56, "ConcreteClass", "", ["# hook1() / # hook2()"], false) +
+          '<line x1="200" y1="140" x2="200" y2="108" stroke="var(--uml-border)" stroke-width="1.5" marker-end="url(#arrow-inherit)"/>'
         ),
         javaCode:
 "public abstract class Application {\n" +
