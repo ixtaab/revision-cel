@@ -28,14 +28,16 @@
 
   function umlClass(x, y, w, h, title, stereo, bodyLines, isAbstract) {
     const headH = stereo ? 36 : 26;
+    const minH = headH + (bodyLines && bodyLines.length ? 14 + bodyLines.length * 14 : 10);
+    const boxH = Math.max(h, minH);
     const titleY = stereo ? y + 28 : y + 18;
     const style = isAbstract ? 'font-style:italic;' : '';
     let linesSvg = '';
     (bodyLines || []).forEach(function (ln, idx) {
-      linesSvg += '<text x="' + (x + 8) + '" y="' + (y + headH + 15 + idx * 14) + '" font-family="JetBrains Mono, monospace" font-size="10.5" fill="var(--uml-text)">' + ln + '</text>';
+      linesSvg += '<text x="' + (x + 8) + '" y="' + (y + headH + 15 + idx * 14) + '" font-family="JetBrains Mono, monospace" font-size="10.2" fill="var(--uml-text)">' + ln + '</text>';
     });
     return (
-      '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" rx="4" fill="var(--uml-bg)" stroke="var(--uml-border)" stroke-width="1.5"/>' +
+      '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + boxH + '" rx="4" fill="var(--uml-bg)" stroke="var(--uml-border)" stroke-width="1.5"/>' +
       '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + headH + '" rx="4" fill="var(--uml-header)" stroke="var(--uml-border)" stroke-width="1.5"/>' +
       (stereo ? '<text x="' + (x + w / 2) + '" y="' + (y + 13) + '" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="9.5" fill="var(--uml-muted)">' + stereo + '</text>' : '') +
       '<text x="' + (x + w / 2) + '" y="' + titleY + '" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-weight="700" font-size="11.5" fill="var(--uml-text)" style="' + style + '">' + title + '</text>' +
@@ -116,14 +118,14 @@
           "Decorator (abstraite, optionnelle) : implémente Component et agrège 1 Component ; délègue par défaut.",
           "ConcreteDecorator : ajoute son comportement avant/après la délégation au composant encapsulé."
         ],
-        umlSvg: umlSvg(470, 210,
-          umlClass(165, 10, 140, 52, "Component", "&lt;&lt;interface&gt;&gt;", ["+ operation()"], true) +
-          umlClass(20, 115, 150, 52, "ConcreteComponent", "", ["+ operation()"], false) +
-          umlClass(265, 115, 185, 62, "Decorator", "&lt;&lt;abstract&gt;&gt;", ["- component : Component", "+ operation()"], true) +
-          '<path d="M95,115 L95,88 L215,88 L215,62" fill="none" stroke="var(--uml-border)" stroke-width="1.5" marker-end="url(#arrow-inherit)"/>' +
-          '<path d="M350,115 L350,88 L255,88 L255,62" fill="none" stroke="var(--uml-border)" stroke-width="1.5" marker-end="url(#arrow-inherit)"/>' +
-          '<path d="M450,136 L465,136 L465,36 L305,36" fill="none" stroke="var(--uml-border)" stroke-width="1.5" marker-start="url(#diamond-open)" marker-end="url(#arrow-open)"/>' +
-          '<text x="392" y="29" font-size="10" fill="var(--uml-muted)" font-family="JetBrains Mono">1 component</text>'
+        umlSvg: umlSvg(470, 215,
+          umlClass(165, 10, 140, 64, "Component", "&lt;&lt;interface&gt;&gt;", ["+ operation()"], true) +
+          umlClass(20, 122, 150, 56, "ConcreteComponent", "", ["+ operation()"], false) +
+          umlClass(260, 122, 190, 68, "Decorator", "&lt;&lt;abstract&gt;&gt;", ["- component : Component", "+ operation()"], true) +
+          '<path d="M95,122 L95,94 L215,94 L215,74" fill="none" stroke="var(--uml-border)" stroke-width="1.5" marker-end="url(#arrow-inherit)"/>' +
+          '<path d="M350,122 L350,94 L255,94 L255,74" fill="none" stroke="var(--uml-border)" stroke-width="1.5" marker-end="url(#arrow-inherit)"/>' +
+          '<path d="M450,145 L464,145 L464,38 L305,38" fill="none" stroke="var(--uml-border)" stroke-width="1.5" marker-start="url(#diamond-open)" marker-end="url(#arrow-open)"/>' +
+          '<text x="392" y="31" font-size="10" fill="var(--uml-muted)" font-family="JetBrains Mono">1 component</text>'
         ),
         javaCode:
 "// 1. Interface Component (indispensable : les décorateurs n'héritent PAS de RealCharacter)\n" +
@@ -189,17 +191,17 @@
           "State (interface ou classe abstraite, ex. ThreadState) : déclare les opérations dépendantes de l'état (avec default throw new IllegalStateException()).",
           "ConcreteState (Ready, Running, Blocked, Terminated) : implémente le comportement spécifique à un état et déclenche les transitions."
         ],
-        umlSvg: umlSvg(470, 200,
-          umlClass(15, 20, 145, 72, "Thread (Context)", "", ["- state : ThreadState", "+ run()", "+ sleep()", "+ interrupt()"], false) +
-          umlClass(235, 16, 205, 78, "ThreadState", "&lt;&lt;interface&gt;&gt;", ["+ default run() : throw", "+ default sleep() : throw", "+ default interrupt() : throw"], true) +
-          umlClass(175, 130, 88, 50, "Ready", "", ["+ run()"], false) +
-          umlClass(275, 130, 92, 50, "Running", "", ["+ sleep()", "+ interrupt()"], false) +
-          umlClass(378, 130, 82, 50, "Blocked", "", ["+ timeout()"], false) +
-          '<line x1="160" y1="50" x2="235" y2="50" stroke="var(--uml-border)" stroke-width="1.5" marker-end="url(#arrow-open)"/>' +
-          '<text x="196" y="43" text-anchor="middle" font-size="9.5" fill="var(--uml-muted)" font-family="JetBrains Mono">1 state</text>' +
-          '<path d="M219,130 L219,110 L337,110 L337,94" fill="none" stroke="var(--uml-border)" stroke-width="1.5" marker-end="url(#arrow-inherit)"/>' +
-          '<line x1="321" y1="130" x2="321" y2="110" stroke="var(--uml-border)" stroke-width="1.5"/>' +
-          '<path d="M419,130 L419,110 L337,110" fill="none" stroke="var(--uml-border)" stroke-width="1.5"/>'
+        umlSvg: umlSvg(480, 225,
+          umlClass(10, 18, 152, 96, "Thread (Context)", "", ["- state : ThreadState", "+ run()", "+ sleep()", "+ interrupt()"], false) +
+          umlClass(232, 14, 232, 94, "ThreadState", "&lt;&lt;interface&gt;&gt;", ["+ default run() : throw", "+ default sleep() : throw", "+ default interrupt() : throw"], true) +
+          umlClass(170, 144, 88, 66, "Ready", "", ["+ run()"], false) +
+          umlClass(270, 144, 102, 68, "Running", "", ["+ sleep()", "+ interrupt()"], false) +
+          umlClass(384, 144, 86, 66, "Blocked", "", ["+ timeout()"], false) +
+          '<line x1="162" y1="54" x2="232" y2="54" stroke="var(--uml-border)" stroke-width="1.5" marker-end="url(#arrow-open)"/>' +
+          '<text x="197" y="46" text-anchor="middle" font-size="9.5" fill="var(--uml-muted)" font-family="JetBrains Mono">1 state</text>' +
+          '<path d="M214,144 L214,124 L348,124 L348,108" fill="none" stroke="var(--uml-border)" stroke-width="1.5" marker-end="url(#arrow-inherit)"/>' +
+          '<line x1="321" y1="144" x2="321" y2="124" stroke="var(--uml-border)" stroke-width="1.5"/>' +
+          '<path d="M427,144 L427,124 L348,124" fill="none" stroke="var(--uml-border)" stroke-width="1.5"/>'
         ),
         javaCode:
 "// Version Patron État (Corrigé officiel Examen 2025-26)\n" +
@@ -393,14 +395,14 @@
           "ActualCollaborator (ex. RealCustomer, ConsoleLog) : comportement réel.",
           "NullCollaborator (ex. NullCustomer, NullLog) : implémente l'interface en ne faisant rien."
         ],
-        umlSvg: umlSvg(450, 185,
+        umlSvg: umlSvg(450, 200,
           umlClass(15, 22, 105, 48, "Client", "", [], false) +
-          umlClass(175, 16, 195, 58, "AbstractCustomer", "&lt;&lt;abstract&gt;&gt;", ["+ isNil() : boolean", "+ getName() : String"], true) +
-          umlClass(145, 120, 130, 52, "RealCustomer", "", ["+ isNil() -> false", "+ getName() -> name"], false) +
-          umlClass(295, 120, 140, 52, "NullCustomer", "", ["+ isNil() -> true", "+ getName() -> default"], false) +
+          umlClass(175, 16, 195, 78, "AbstractCustomer", "&lt;&lt;abstract&gt;&gt;", ["+ isNil() : boolean", "+ getName() : String"], true) +
+          umlClass(145, 124, 130, 68, "RealCustomer", "", ["+ isNil() -> false", "+ getName() -> name"], false) +
+          umlClass(295, 124, 145, 68, "NullCustomer", "", ["+ isNil() -> true", "+ getName() -> default"], false) +
           '<line x1="120" y1="45" x2="175" y2="45" stroke="var(--uml-border)" stroke-width="1.5" stroke-dasharray="4,3" marker-end="url(#arrow-open)"/>' +
-          '<path d="M210,120 L210,96 L272,96 L272,74" fill="none" stroke="var(--uml-border)" stroke-width="1.5" marker-end="url(#arrow-inherit)"/>' +
-          '<path d="M365,120 L365,96 L272,96" fill="none" stroke="var(--uml-border)" stroke-width="1.5"/>'
+          '<path d="M210,124 L210,104 L272,104 L272,94" fill="none" stroke="var(--uml-border)" stroke-width="1.5" marker-end="url(#arrow-inherit)"/>' +
+          '<path d="M365,124 L365,104 L272,104" fill="none" stroke="var(--uml-border)" stroke-width="1.5"/>'
         ),
         javaCode:
 "public abstract class AbstractCustomer {\n" +
@@ -516,13 +518,13 @@
           "Leaf (ex. Line, Rectangle, SingleFile) : élément primitif sans enfants.",
           "Composite (ex. Picture, Folder) : agrège * Component (children) et délègue operation() à chaque enfant."
         ],
-        umlSvg: umlSvg(470, 195,
-          umlClass(165, 10, 140, 50, "Component", "", ["+ operation()"], true) +
-          umlClass(45, 118, 125, 50, "Leaf", "", ["+ operation()"], false) +
-          umlClass(265, 118, 175, 62, "Composite", "", ["- children : List&lt;Component&gt;", "+ operation() : forall c"], false) +
-          '<path d="M107,118 L107,88 L215,88 L215,60" fill="none" stroke="var(--uml-border)" stroke-width="1.5" marker-end="url(#arrow-inherit)"/>' +
-          '<path d="M350,118 L350,88 L255,88 L255,60" fill="none" stroke="var(--uml-border)" stroke-width="1.5" marker-end="url(#arrow-inherit)"/>' +
-          '<path d="M440,142 L460,142 L460,35 L305,35" fill="none" stroke="var(--uml-border)" stroke-width="1.5" marker-start="url(#diamond-open)" marker-end="url(#arrow-open)"/>' +
+        umlSvg: umlSvg(470, 200,
+          umlClass(165, 10, 140, 54, "Component", "", ["+ operation()"], true) +
+          umlClass(45, 122, 125, 54, "Leaf", "", ["+ operation()"], false) +
+          umlClass(265, 122, 180, 68, "Composite", "", ["- children : List&lt;Component&gt;", "+ operation() : forall c"], false) +
+          '<path d="M107,122 L107,92 L215,92 L215,64" fill="none" stroke="var(--uml-border)" stroke-width="1.5" marker-end="url(#arrow-inherit)"/>' +
+          '<path d="M350,122 L350,92 L255,92 L255,64" fill="none" stroke="var(--uml-border)" stroke-width="1.5" marker-end="url(#arrow-inherit)"/>' +
+          '<path d="M445,148 L460,148 L460,35 L305,35" fill="none" stroke="var(--uml-border)" stroke-width="1.5" marker-start="url(#diamond-open)" marker-end="url(#arrow-open)"/>' +
           '<text x="385" y="28" font-size="9.5" fill="var(--uml-muted)" font-family="JetBrains Mono">* children</text>'
         ),
         javaCode:
@@ -690,15 +692,15 @@
           "RealSubject (ex. Image) : l'objet réel coûteux ou distant.",
           "Proxy (ex. ImageProxy) : conserve une référence [0..1] vers RealSubject et le crée/protège au besoin."
         ],
-        umlSvg: umlSvg(470, 185,
+        umlSvg: umlSvg(470, 200,
           umlClass(12, 22, 95, 48, "Client", "", [], false) +
-          umlClass(185, 18, 150, 52, "Subject", "&lt;&lt;interface&gt;&gt;", ["+ request()"], true) +
-          umlClass(135, 118, 120, 50, "RealSubject", "", ["+ request()"], false) +
-          umlClass(295, 118, 155, 56, "Proxy", "", ["- real : RealSubject", "+ request()"], false) +
+          umlClass(185, 16, 150, 64, "Subject", "&lt;&lt;interface&gt;&gt;", ["+ request()"], true) +
+          umlClass(135, 122, 120, 54, "RealSubject", "", ["+ request()"], false) +
+          umlClass(295, 122, 155, 68, "Proxy", "", ["- real : RealSubject", "+ request()"], false) +
           '<line x1="107" y1="45" x2="185" y2="45" stroke="var(--uml-border)" stroke-width="1.5" marker-end="url(#arrow-open)"/>' +
-          '<path d="M195,118 L195,94 L260,94 L260,70" fill="none" stroke="var(--uml-border)" stroke-width="1.5" marker-end="url(#arrow-inherit)"/>' +
-          '<path d="M372,118 L372,94 L260,94" fill="none" stroke="var(--uml-border)" stroke-width="1.5"/>' +
-          '<line x1="295" y1="142" x2="255" y2="142" stroke="var(--uml-border)" stroke-width="1.5" marker-end="url(#arrow-open)"/>'
+          '<path d="M195,122 L195,98 L260,98 L260,80" fill="none" stroke="var(--uml-border)" stroke-width="1.5" marker-end="url(#arrow-inherit)"/>' +
+          '<path d="M372,122 L372,98 L260,98" fill="none" stroke="var(--uml-border)" stroke-width="1.5"/>' +
+          '<line x1="295" y1="148" x2="255" y2="148" stroke="var(--uml-border)" stroke-width="1.5" marker-end="url(#arrow-open)"/>'
         ),
         javaCode:
 "public class ImageProxy implements Graphic {\n" +
