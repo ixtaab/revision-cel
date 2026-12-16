@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Révision Express 4h — Construction et Évolution de Logiciels</title>
+  <meta name="description" content="Plateforme de révision ciblée en 4 heures pour Construction et Évolution de Logiciels (Nantes Université) : analyse des annales 2023-2026, 14 Design Patterns, Coding Techniques, Code Smells, Refactorings, Tests, QCM, Flashcards, Partiel Blanc et Fiche A4 Recto-Verso.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Source+Serif+4:ital,opsz,wght@0,8..60,600;0,8..60,700;1,8..60,500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/print.css">
+</head>
+<body>
+  <div class="app-shell no-print">
+    <header class="topbar">
+      <div class="topbar-inner">
+        <a href="#plan" class="brand" data-nav="plan">
+          <span class="brand-mark">CEL</span>
+          <span class="brand-text">
+            <strong>Révision Express 4h</strong>
+            <small>Construction &amp; Évolution de Logiciels</small>
+          </span>
+        </a>
+
+        <nav class="main-nav" aria-label="Navigation principale">
+          <button class="nav-tab is-active" data-route="plan" type="button">
+            <span class="tab-label">Plan 4h &amp; Annales</span>
+          </button>
+          <button class="nav-tab" data-route="cours" type="button">
+            <span class="tab-label">Cours &amp; Fiches</span>
+          </button>
+          <button class="nav-tab" data-route="patterns" type="button">
+            <span class="tab-label">14 Design Patterns</span>
+          </button>
+          <button class="nav-tab" data-route="qcm" type="button">
+            <span class="tab-label">QCM</span>
+          </button>
+          <button class="nav-tab" data-route="flashcards" type="button">
+            <span class="tab-label">Flashcards</span>
+          </button>
+          <button class="nav-tab" data-route="partiel" type="button">
+            <span class="tab-label">Partiel Blanc</span>
+          </button>
+          <button class="nav-tab" data-route="fiche-a4" type="button">
+            <span class="tab-label">Fiche A4 R/V</span>
+          </button>
+        </nav>
+
+        <div class="topbar-actions">
+          <div class="progress-pill" id="global-progress-pill" title="Progression sur le plan de 4h">
+            <span class="progress-dot"></span>
+            <span id="global-progress-text">0 / 240 min</span>
+          </div>
+          <button class="icon-btn" id="theme-toggle" type="button" aria-label="Basculer le thème clair/sombre" title="Thème clair / sombre">
+            <span id="theme-icon">☾</span>
+          </button>
+          <button class="mobile-menu-btn" id="mobile-menu-btn" type="button" aria-label="Menu">☰</button>
+        </div>
+      </div>
+    </header>
+
+    <main id="app-main" class="main-content" tabindex="-1">
+      <div class="loading-state">Chargement du studio de révision…</div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="footer-inner">
+        <span>Basé sur les 21 supports PDF du cours (G. Sunyé / V. Kowalski, Nantes Université) et les annales 2023–2026.</span>
+        <span class="footer-meta">Sauvegarde locale automatique • Mode hors-ligne &amp; impression A4 Recto-Verso</span>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Conteneur strictement réservé à l'impression de la feuille A4 Recto-Verso -->
+  <div id="print-container" aria-hidden="true"></div>
+
+  <!-- Utilitaires & Données -->
+  <script src="js/utils.js"></script>
+  <script src="js/data/analysis.js"></script>
+  <script src="js/data/patterns.js"></script>
+  <script src="js/data/courses.js"></script>
+  <script src="js/data/qcm.js"></script>
+  <script src="js/data/flashcards.js"></script>
+  <script src="js/data/mockExam.js"></script>
+  <script src="js/data/cheatsheet.js"></script>
+
+  <!-- Vues & Routeur -->
+  <script src="js/views/dashboardView.js"></script>
+  <script src="js/views/courseView.js"></script>
+  <script src="js/views/patternsView.js"></script>
+  <script src="js/views/qcmView.js"></script>
+  <script src="js/views/flashcardsView.js"></script>
+  <script src="js/views/examView.js"></script>
+  <script src="js/views/cheatsheetView.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

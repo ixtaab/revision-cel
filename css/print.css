@@ -1,0 +1,52 @@
+/* ==========================================================================
+   Feuille A4 Recto-Verso — Impression stricte 2 pages A4 portrait
+   ========================================================================== */
+
+#print-container {
+  display: none;
+}
+
+@page {
+  size: A4 portrait;
+  margin: 5mm;
+}
+
+@media print {
+  html, body {
+    margin: 0 !important;
+    padding: 0 !important;
+    background: #FFFFFF !important;
+    color: #000000 !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  #print-container {
+    display: block !important;
+  }
+
+  #print-container .a4-sheet {
+    width: 200mm !important;
+    height: 287mm !important;
+    margin: 0 !important;
+    border: none !important;
+    box-shadow: none !important;
+    overflow: hidden !important;
+    page-break-inside: avoid;
+    break-inside: avoid;
+  }
+
+  #print-container .a4-sheet.recto {
+    page-break-after: always;
+    break-after: page;
+  }
+
+  #print-container .a4-sheet.verso {
+    page-break-after: auto;
+    break-after: auto;
+  }
+}
